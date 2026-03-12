@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="mb-4">Write Prescription</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label class="form-label">Patient</label>
+{{ form.patient }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Medicine</label>
+{{ form.medicine }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Dosage</label>
+{{ form.dosage }}
+</div>
+
+<div class="mb-3">
+<label class="form-label">Instructions</label>
+{{ form.instructions }}
+</div>
+
+<button type="submit" class="btn btn-success">
+Save Prescription
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}

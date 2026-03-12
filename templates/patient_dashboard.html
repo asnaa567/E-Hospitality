@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+        <h2>Patient Dashboard</h2>
+
+        <a class="btn btn-primary mb-3" href="/book_appointment/">Book Appointment</a>
+
+        <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+        Appointments
+        </div>
+
+        <table class="table">
+
+        <tr>
+
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+
+        </tr>
+
+        {% for a in appointments %}
+
+        <tr>
+        <td>{{ a.patient }}</td>
+        <td>{{a.doctor}}</td>
+        <td>{{a.date}}</td>
+        <td>{{a.time}}</td>
+        <td>{{a.status}}</td>
+
+        <td>
+
+        <a class="btn btn-danger btn-sm"
+        onclick="return confirmCancel()"
+        href="/cancel/{{a.id}}">
+        Cancel
+        </a>
+
+        </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        </div>
+
+
+        <div class="card shadow mb-4">
+
+        <div class="card-header bg-success text-white">
+        Bills
+        </div>
+
+        <table class="table">
+
+        <tr>
+
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+
+        </tr>
+
+        {% for b in bills %}
+
+        <tr>
+
+        <td>{{b.amount}}</td>
+        <td>{{b.status}}</td>
+        <td>{{b.date}}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </table>
+
+        </div>
+
+
+        <div class="card shadow">
+
+        <div class="card-header bg-info text-white">
+        Health Education
+        </div>
+
+        <div class="card-body">
+
+        {% for r in resources %}
+
+        <h5>{{r.title}}</h5>
+
+        <p>{{r.content}}</p>
+
+        <hr>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

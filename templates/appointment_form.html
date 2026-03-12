@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Book Appointment</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Patient</label>
+{{ form.patient }}
+</div>
+
+<div class="mb-3">
+<label>Doctor</label>
+{{ form.doctor }}
+</div>
+
+<div class="mb-3">
+<label>Date</label>
+{{ form.date }}
+</div>
+
+<div class="mb-3">
+<label>Time</label>
+{{ form.time }}
+</div>
+
+<button type="submit" class="btn btn-primary">
+Book Appointment
+</button>
+
+</form>
+
+</div>
+</div>
+
+{% endblock %}
